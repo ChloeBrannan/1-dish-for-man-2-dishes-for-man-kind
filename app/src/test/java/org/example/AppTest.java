@@ -3,12 +3,29 @@
  */
 package org.example;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+public class AppTest {
+    public static void main(String[] args) {
+        DishStack test = new DishStack();
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+        for (int i = 0; i < 10; i++) {
+            test.push(new Dish("Cursed Cat Dish #" + i));
+        }
+
+        System.out.println("Testing the limit:");
+        test.push(new Dish("The Final Staring Cat"));
+
+        if (test.size() == 10) {
+            System.out.println("Size validation: Passed");
+        }
+
+        Dish top = test.peek();
+        if (top != null && top.description.equals("Cursed Cat Dish #9")) {
+            System.out.println("Order validation: Passed");
+        }
+
+        test.pop();
+        if (test.size() == 9) {
+            System.out.println("Pop validation: Passed");
+        }
     }
 }
